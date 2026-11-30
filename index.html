@@ -14,7 +14,7 @@
    COLOUR night navy hero, warm white page, window-light amber accent, Sound blue for "good value" (blue/orange, colourblind-safe)
    TYPE Sora for headlines, Inter for text
    LAYOUT laptop: hero headline left over the scene; story cards in a row; map beside its text; checker form left, sticky verdict right. Phone: stacked, verdict under the form */
-:root{color-scheme:light dark;--bg:light-dark(#FBF8F3,#0F1722);--ink:light-dark(#152132,#EEF2F6);--mute:light-dark(#5A6673,#A7B4C2);--card:light-dark(#FFFFFF,#172231);--rule:light-dark(#E6DFD3,#2A3646);--navy:#0E1B2C;--amber:#F2A33A;--amberInk:light-dark(#8F5600,#F2B45A);--blue:#2F7FC1;--blueInk:light-dark(#1F5F96,#7DB8EA);--soft:light-dark(#F3EEE5,#131E2B)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F9,#12141C);--ink:light-dark(#12141C,#E6E8EE);--mute:light-dark(#555B6B,#A9AEBC);--card:light-dark(#FFFFFF,#1B1E28);--rule:light-dark(#E6E8EE,#2A2E3A);--navy:#12141C;--amber:#FF2E4D;--amberInk:light-dark(#B3122E,#FF6B80);--blue:#2F7FC1;--blueInk:light-dark(#1F5F96,#7DB8EA);--soft:light-dark(#ECEEF3,#171A23)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,21 +29,21 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(48px,7vw,96px) 0}
 .lead{font-size:18px;color:var(--mute);max-width:60ch}
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(8px);color:#EEF2F6}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(8px);color:#E6E8EE}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .logo{font:700 18px Sora,sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .logo svg{width:28px;height:28px}
 nav a.l{font-size:15px;text-decoration:none;opacity:.85}
 nav a.l:hover{opacity:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--amber);color:#1B1203;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--amber);color:#FFFFFF;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{filter:brightness(1.05)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,path.z:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.hero{background:var(--navy);color:#EEF2F6;position:relative;overflow:hidden}
+.hero{background:var(--navy);color:#E6E8EE;position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(230px,26vw,330px)}
-.hero p.lead{color:#C7D3E0;font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
+.hero p.lead{color:#C9CDD8;font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#A9B8C8}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#AEB3C0}
 .hero .facts b{display:block;font:700 22px Sora,sans-serif;color:#fff}
 .scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(240px,30vw,380px);z-index:1}
 @media(prefers-reduced-motion:no-preference){.win{animation:glow 3s ease-in-out infinite alternate}}
@@ -64,13 +64,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,pa
 .step p{color:var(--mute);font-size:15.5px}
 .soft{background:var(--soft)}
 .explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
-.mapbox{position:relative;background:light-dark(#DCE8F2,#13283D);border-radius:18px;overflow:hidden;aspect-ratio:1000/1141;max-height:640px;margin-inline:auto;width:100%}
+.mapbox{position:relative;background:light-dark(#DDE0E8,#13283D);border-radius:18px;overflow:hidden;aspect-ratio:1000/1141;max-height:640px;margin-inline:auto;width:100%}
 #map{position:absolute;inset:0;width:100%;height:100%}
 #map path{stroke:var(--bg);stroke-width:1;vector-effect:non-scaling-stroke}
 #map path.z{cursor:pointer;outline:none}
 #map path.z:hover{stroke:var(--ink);stroke-width:2.4}
 #map path.sel{stroke:var(--amber);stroke-width:3.5}
-#map text{font:600 22px Inter,sans-serif;fill:#152132;paint-order:stroke;stroke:#fff;stroke-width:5px;pointer-events:none}
+#map text{font:600 22px Inter,sans-serif;fill:#12141C;paint-order:stroke;stroke:#fff;stroke-width:5px;pointer-events:none}
 .legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:10px}
 .legend .ramp{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#440154,#3e4989,#26828e,#35b779,#fde725)}
 .zinfo{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:22px;margin-top:18px}
@@ -90,32 +90,32 @@ input,select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border:1p
 .presets{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:500 14px Inter,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--amber)}
-.err{grid-column:1/-1;color:#C2410C;font-size:14px}
-input.bad{border-color:#C2410C!important;box-shadow:0 0 0 3px rgba(194,65,12,.18)!important}
-.verdict{position:sticky;top:84px;background:var(--navy);color:#EEF2F6;border-radius:22px;padding:28px;overflow:hidden}
+.err{grid-column:1/-1;color:#B3122E;font-size:14px}
+input.bad{border-color:#B3122E!important;box-shadow:0 0 0 3px rgba(179,18,46,.18)!important}
+.verdict{position:sticky;top:84px;background:var(--navy);color:#E6E8EE;border-radius:22px;padding:28px;overflow:hidden}
 .vtag{display:inline-block;font:600 14px Inter,sans-serif;padding:6px 14px;border-radius:999px;background:#ffffff1f;margin-bottom:14px}
 .vhead{font:700 clamp(28px,3vw,38px)/1.1 Sora,sans-serif;margin-bottom:8px;text-wrap:balance}
-.vsub{color:#C7D3E0;font-size:16px}
+.vsub{color:#C9CDD8;font-size:16px}
 .gauge{position:relative;height:84px;margin:26px 0 8px}
-.gauge .track{position:absolute;left:0;right:0;top:34px;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--blue) 0%,#7FB3DA 22%,#E9EDF2 38%,#E9EDF2 62%,#F5C47F 78%,var(--amber) 100%)}
+.gauge .track{position:absolute;left:0;right:0;top:34px;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--blue) 0%,#7FB3DA 22%,#E6E8EE 38%,#E6E8EE 62%,#FF8496 78%,var(--amber) 100%)}
 .gauge .mk{position:absolute;top:0;width:2px;height:66px;background:#fff;transition:left .45s ease}
-.gauge .mk span{position:absolute;top:66px;left:50%;transform:translateX(-50%);font-size:12.5px;white-space:nowrap;color:#C7D3E0}
+.gauge .mk span{position:absolute;top:66px;left:50%;transform:translateX(-50%);font-size:12.5px;white-space:nowrap;color:#C9CDD8}
 .gauge .ask{position:absolute;top:22px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fff;border:6px solid var(--amber);box-shadow:0 4px 14px #0006;transition:left .45s ease}
 .gauge .ask.low{border-color:var(--blue)}
-.gauge .ask.fair{border-color:#9AA9B8}
-.scale{display:flex;justify-content:space-between;font-size:12.5px;color:#A9B8C8;margin-top:26px}
+.gauge .ask.fair{border-color:#9DA2B0}
+.scale{display:flex;justify-content:space-between;font-size:12.5px;color:#AEB3C0;margin-top:26px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;border-top:1px solid #ffffff22;padding-top:18px}
 .nums b{display:block;font:700 22px Sora,sans-serif;white-space:nowrap}
-.nums span{font-size:13px;color:#A9B8C8}
-.tips{margin-top:18px;font-size:15px;color:#D6E0EA}
+.nums span{font-size:13px;color:#AEB3C0}
+.tips{margin-top:18px;font-size:15px;color:#DADDE5}
 .tips li{margin:6px 0}
-.warn{margin-top:14px;font-size:13.5px;color:#F7C98A}
-.fine{font-size:13px;color:#A9B8C8;margin-top:14px}
+.warn{margin-top:14px;font-size:13.5px;color:#FF9AA8}
+.fine{font-size:13px;color:#AEB3C0;margin-top:14px}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:20px}
 details{border-bottom:1px solid var(--rule);padding:14px 0}
 summary{font-weight:600;cursor:pointer;font-size:17px}
 details p{color:var(--mute);margin-top:10px;font-size:15.5px}
-footer{background:var(--navy);color:#A9B8C8;font-size:14px}
+footer{background:var(--navy);color:#AEB3C0;font-size:14px}
 footer .wrap{padding-top:36px;padding-bottom:36px;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 footer b{color:#fff}
 @media(max-width:900px){.explore,.checker{grid-template-columns:minmax(0,1fr)}.verdict{position:static}.story,.steps{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}}
@@ -124,7 +124,7 @@ footer b{color:#fff}
 </head>
 <body>
 <nav><div class="wrap">
-<a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#F2A33A"/><path d="M7 21v-8l7-5 7 5v8h-5v-5h-4v5z" fill="#0E1B2C"/></svg>KC Home Price Check</a>
+<a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#FF2E4D"/><path d="M7 21v-8l7-5 7 5v8h-5v-5h-4v5z" fill="#12141C"/></svg>KC Home Price Check</a>
 <a class="l" href="#story">What sets a price</a><a class="l" href="#explore">Neighbourhoods</a><a class="l" href="#faq">FAQ</a>
 <a class="btn" href="#check">Check a price</a>
 </div></nav>
@@ -231,31 +231,31 @@ const full$ = v => "$" + (Math.round(v / 1000) * 1000).toLocaleString();
 // hero scene: mountains, water, a street of houses with lit windows
 {
   const s = $("scene"); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  let g = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1B2C"/><stop offset="1" stop-color="#28405E"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22405F"/><stop offset="1" stop-color="#132A41"/></linearGradient></defs>';
+  let g = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12141C"/><stop offset="1" stop-color="#2D3140"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E3A"/><stop offset="1" stop-color="#132A41"/></linearGradient></defs>';
   g += '<rect width="1600" height="380" fill="url(#sky)"/>';
-  g += '<path d="M980 210 L1150 70 L1205 105 L1240 82 L1420 210 Z" fill="#3B5675"/><path d="M1150 70 L1205 105 L1240 82 L1270 104 L1222 118 L1190 100 L1168 118 Z" fill="#E9EEF4"/>';
+  g += '<path d="M980 210 L1150 70 L1205 105 L1240 82 L1420 210 Z" fill="#40465A"/><path d="M1150 70 L1205 105 L1240 82 L1270 104 L1222 118 L1190 100 L1168 118 Z" fill="#E6E8EE"/>';
   g += '<path d="M0 230 Q200 170 420 215 T860 200 T1300 210 T1600 190 V380 H0 Z" fill="#1C3350"/>';
   g += '<rect y="250" width="1600" height="130" fill="url(#wat)"/>';
-  for (let i = 0; i < 9; i++) g += `<rect x="${rnd() * 1600}" y="${262 + rnd() * 40}" width="${60 + rnd() * 120}" height="2" fill="#F2A33A" opacity=".25"/>`;
-  g += '<path d="M0 300 H1600 V380 H0 Z" fill="#0B1522"/>';
+  for (let i = 0; i < 9; i++) g += `<rect x="${rnd() * 1600}" y="${262 + rnd() * 40}" width="${60 + rnd() * 120}" height="2" fill="#FF2E4D" opacity=".25"/>`;
+  g += '<path d="M0 300 H1600 V380 H0 Z" fill="#0D0F15"/>';
   let x = -20;
   while (x < 1640) {
-    const w = 70 + rnd() * 60, h = 40 + rnd() * 34, base = 312, roof = 26 + rnd() * 16, tone = ["#1B2B40", "#22354D", "#1F3047"][Math.floor(rnd() * 3)];
+    const w = 70 + rnd() * 60, h = 40 + rnd() * 34, base = 312, roof = 26 + rnd() * 16, tone = ["#1B2B40", "#232733", "#1E212B"][Math.floor(rnd() * 3)];
     g += `<path d="M${x} ${base} V${base - h} L${x + w / 2} ${base - h - roof} L${x + w} ${base - h} V${base} Z" fill="${tone}"/>`;
-    g += `<path d="M${x + w / 2} ${base - h - roof} L${x + w} ${base - h} L${x + w - 6} ${base - h} Z" fill="#33496A" opacity=".6"/>`;
+    g += `<path d="M${x + w / 2} ${base - h - roof} L${x + w} ${base - h} L${x + w - 6} ${base - h} Z" fill="#363B4A" opacity=".6"/>`;
     const cols = w > 100 ? 3 : 2;
-    for (let c = 0; c < cols; c++) if (rnd() > .3) g += `<rect class="win" style="animation-delay:${(rnd() * 3).toFixed(1)}s" x="${x + 12 + c * (w - 24) / cols}" y="${base - h + 12}" width="14" height="16" rx="2" fill="#F2A33A"/>`;
-    g += `<rect x="${x + w / 2 - 8}" y="${base - 26}" width="16" height="26" fill="#0B1522"/>`;
+    for (let c = 0; c < cols; c++) if (rnd() > .3) g += `<rect class="win" style="animation-delay:${(rnd() * 3).toFixed(1)}s" x="${x + 12 + c * (w - 24) / cols}" y="${base - h + 12}" width="14" height="16" rx="2" fill="#FF2E4D"/>`;
+    g += `<rect x="${x + w / 2 - 8}" y="${base - 26}" width="16" height="26" fill="#0D0F15"/>`;
     x += w + 8 + rnd() * 30;
   }
-  g += '<rect y="312" width="1600" height="68" fill="#0B1522"/>';
+  g += '<rect y="312" width="1600" height="68" fill="#0D0F15"/>';
   s.innerHTML = g;
 }
 // story sparkline
 {
   const v = D.index.map(r => r.v), W = 300, H = 90, mx = 12;
   const pts = v.map((y, i) => `${(i / (v.length - 1) * (W - 10) + 5).toFixed(1)},${(H - 8 - (y + 1) / (mx + 1) * (H - 16)).toFixed(1)}`);
-  $("spark").innerHTML = `<polyline points="${pts.join(" ")}" fill="none" stroke="#2F7FC1" stroke-width="3" stroke-linejoin="round"/><circle cx="${pts.at(-1).split(",")[0]}" cy="${pts.at(-1).split(",")[1]}" r="5" fill="#F2A33A"/>`;
+  $("spark").innerHTML = `<polyline points="${pts.join(" ")}" fill="none" stroke="#2F7FC1" stroke-width="3" stroke-linejoin="round"/><circle cx="${pts.at(-1).split(",")[0]}" cy="${pts.at(-1).split(",")[1]}" r="5" fill="#FF2E4D"/>`;
 }
 
 // model (same as the team's deployed model: OLS + ZIP, priced at the latest month plus momentum)
@@ -272,7 +272,7 @@ const V = [[68, 1, 84], [62, 74, 137], [38, 130, 142], [53, 183, 121], [253, 231
 const col = v => { let t = (Math.log(v) - Math.log(255000)) / (Math.log(1010000) - Math.log(255000)); t = Math.max(0, Math.min(1, t)) * 4; const i = Math.min(3, Math.floor(t)), f = t - i; return "rgb(" + V[i].map((c, k) => Math.round(c + (V[i + 1][k] - c) * f)).join(",") + ")"; };
 const svg = $("map");
 svg.setAttribute("viewBox", "0 0 " + D.view[0] + " " + D.view[1]);
-svg.innerHTML = D.shapes.map(s => s.k ? `<path class="z" tabindex="0" data-z="${s.z}" aria-label="ZIP ${s.z}" d="${s.d}" style="fill:${col(Z[s.z].same)}"></path>` : `<path d="${s.d}" style="fill:#ECE7DE"></path>`).join("")
+svg.innerHTML = D.shapes.map(s => s.k ? `<path class="z" tabindex="0" data-z="${s.z}" aria-label="ZIP ${s.z}" d="${s.d}" style="fill:${col(Z[s.z].same)}"></path>` : `<path d="${s.d}" style="fill:#E6E8EE"></path>`).join("")
   + D.towns.map(t => `<text x="${t.x}" y="${t.y}" text-anchor="middle">${t.n}</text>`).join("");
 const paths = [...svg.querySelectorAll("path.z")];
 let sel = "98052";
