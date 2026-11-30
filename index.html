@@ -39,13 +39,23 @@ nav a.l:hover{opacity:1}
 .btn:hover{filter:brightness(1.05)}
 .btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,path.z:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.hero{background:var(--navy);color:#E6E8EE;position:relative;overflow:hidden}
-.hero .wrap{position:relative;z-index:2;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(230px,26vw,330px)}
-.hero p.lead{color:#C9CDD8;font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
+.hero{background:light-dark(#EEF0F4,#171A23);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero p.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);margin:20px 0 28px}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:#AEB3C0}
-.hero .facts b{display:block;font:700 22px Sora,sans-serif;color:#fff}
-.scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(240px,30vw,380px);z-index:1}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--mute)}
+.hero .facts b{display:block;font:700 22px Sora,sans-serif;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.heromap{position:relative}
+.heromap svg{width:100%;height:auto;display:block;overflow:visible}
+.heromap path{fill:var(--ink);stroke:light-dark(#EEF0F4,#171A23);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill-opacity .3s}
+.heromap path.hot{fill:var(--amber)!important;fill-opacity:1!important}
+.heromap .tag rect{fill:var(--card);stroke:var(--rule)}
+.heromap .tag text{font:600 15px Inter,sans-serif;fill:var(--ink)}
+.heromap .tag text.p{font:700 17px Sora,sans-serif;fill:var(--amberInk)}
+.heromap .cap{font-size:13px;color:var(--mute);margin-top:8px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.heromap{max-width:520px}}
+@media (max-width:520px){.heromap .tag.opt{display:none}}
 @media(prefers-reduced-motion:no-preference){.win{animation:glow 3s ease-in-out infinite alternate}}
 @keyframes glow{from{opacity:.75}to{opacity:1}}
 .story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
@@ -131,12 +141,14 @@ footer b{color:#fff}
 
 <header class="hero" id="top">
 <div class="wrap">
-<h1>Is that King County home<br>priced right?</h1>
+<div>
+<h1>Is that King County home <em>priced right?</em></h1>
 <p class="lead">Enter a listing’s details and its asking price. We compare it with 21,419 real sales and tell you whether it looks like a good deal, a fair price or a stretch, with an honest range.</p>
 <div class="ctas"><a class="btn" href="#check">Check a price</a><a class="btn ghost" href="#story">How it works</a></div>
 <div class="facts"><div><b>21,419</b>real sales</div><div><b>70</b>ZIP codes</div><div><b>13.6%</b>average error</div></div>
 </div>
-<svg class="scene" id="scene" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="heromap"><svg id="heromap" role="img" aria-label="King County ZIP codes shaded by the price of the same standard home"></svg><p class="cap">The stronger the shade, the more the same 3-bed home costs in that ZIP.</p></div>
+</div>
 </header>
 
 <section class="band" id="story"><div class="wrap">
@@ -228,28 +240,17 @@ const Z = D.zips, ids = Object.keys(Z).sort();
 const k$ = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2).replace(/0$/, "") + "M" : "$" + Math.round(v / 1000) + "k";
 const full$ = v => "$" + (Math.round(v / 1000) * 1000).toLocaleString();
 
-// hero scene: mountains, water, a street of houses with lit windows
+// hero map: ZIPs shaded by the same-home price, with three price tags
 {
-  const s = $("scene"); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  let g = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12141C"/><stop offset="1" stop-color="#2D3140"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2E3A"/><stop offset="1" stop-color="#132A41"/></linearGradient></defs>';
-  g += '<rect width="1600" height="380" fill="url(#sky)"/>';
-  g += '<path d="M980 210 L1150 70 L1205 105 L1240 82 L1420 210 Z" fill="#40465A"/><path d="M1150 70 L1205 105 L1240 82 L1270 104 L1222 118 L1190 100 L1168 118 Z" fill="#E6E8EE"/>';
-  g += '<path d="M0 230 Q200 170 420 215 T860 200 T1300 210 T1600 190 V380 H0 Z" fill="#1C3350"/>';
-  g += '<rect y="250" width="1600" height="130" fill="url(#wat)"/>';
-  for (let i = 0; i < 9; i++) g += `<rect x="${rnd() * 1600}" y="${262 + rnd() * 40}" width="${60 + rnd() * 120}" height="2" fill="#FF2E4D" opacity=".25"/>`;
-  g += '<path d="M0 300 H1600 V380 H0 Z" fill="#0D0F15"/>';
-  let x = -20;
-  while (x < 1640) {
-    const w = 70 + rnd() * 60, h = 40 + rnd() * 34, base = 312, roof = 26 + rnd() * 16, tone = ["#1B2B40", "#232733", "#1E212B"][Math.floor(rnd() * 3)];
-    g += `<path d="M${x} ${base} V${base - h} L${x + w / 2} ${base - h - roof} L${x + w} ${base - h} V${base} Z" fill="${tone}"/>`;
-    g += `<path d="M${x + w / 2} ${base - h - roof} L${x + w} ${base - h} L${x + w - 6} ${base - h} Z" fill="#363B4A" opacity=".6"/>`;
-    const cols = w > 100 ? 3 : 2;
-    for (let c = 0; c < cols; c++) if (rnd() > .3) g += `<rect class="win" style="animation-delay:${(rnd() * 3).toFixed(1)}s" x="${x + 12 + c * (w - 24) / cols}" y="${base - h + 12}" width="14" height="16" rx="2" fill="#FF2E4D"/>`;
-    g += `<rect x="${x + w / 2 - 8}" y="${base - 26}" width="16" height="26" fill="#0D0F15"/>`;
-    x += w + 8 + rnd() * 30;
+  const hm = $("heromap"), lo = Math.log(255000), hi = Math.log(1010000);
+  hm.setAttribute("viewBox", "0 0 " + D.view[0] + " " + D.view[1]);
+  hm.innerHTML = D.shapes.filter(s => s.k).map(s => `<path data-z="${s.z}" d="${s.d}" style="fill-opacity:${(.1 + .8 * Math.max(0, Math.min(1, (Math.log(Z[s.z].same) - lo) / (hi - lo)))).toFixed(2)}"></path>`).join("");
+  const tags = [["98039", "Medina", -1], ["98052", "Redmond", 1], ["98023", "Federal Way", 1]];   // -1 puts the tag on the left
+  for (const [z, name, side] of tags) {
+    const p = hm.querySelector(`path[data-z="${z}"]`); if (!p) continue;
+    p.classList.add("hot"); const k = D.view[0] / (hm.getBoundingClientRect().width || 480), bb = p.getBBox(), cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, w = 118 * k, h = 50 * k, x = side > 0 ? cx + 16 * k : cx - 16 * k - w, y = cy - h / 2;   // k keeps tags the same on-screen size
+    hm.insertAdjacentHTML("beforeend", `<g class="tag${z === "98052" ? " opt" : ""}"><line x1="${cx}" y1="${cy}" x2="${side > 0 ? x : x + w}" y2="${cy}" style="stroke:var(--amber)" stroke-width="${2 * k}"/><circle cx="${cx}" cy="${cy}" r="${4 * k}" style="fill:var(--amber)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${8 * k}" stroke-width="${k}"/><text x="${x + 10 * k}" y="${y + 20 * k}" style="font-size:${13 * k}px">${name}</text><text class="p" x="${x + 10 * k}" y="${y + 40 * k}" style="font-size:${16 * k}px">${k$(Z[z].same)}</text></g>`);
   }
-  g += '<rect y="312" width="1600" height="68" fill="#0D0F15"/>';
-  s.innerHTML = g;
 }
 // story sparkline
 {
