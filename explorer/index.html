@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King County Price Explorer</title>
+<meta name="description" content="Interactive King County house price explorer: what location is worth, where a price model is reliable, and a live price estimator. A DATA 202 team project, San Jose State University.">
+<meta name="author" content="Saida, Nino, Ellie, Aimaan Khan, Drumil (DATA 202 team)">
+<meta property="og:title" content="King County Price Explorer">
+<meta property="og:description" content="Location sets the price. Extra bedrooms don't. An interactive look at 21,419 King County home sales.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<p class="by">King County Price Explorer · DATA 202 team project, San Jose State University</p>
+<h1>Location sets the price. Extra bedrooms don't.</h1>
+<p>21,419 King County home sales, May 2014 to May 2015. In the same living area and ZIP code, each extra bedroom goes with a slightly <em>lower</em> price, while the ZIP alone can nearly quadruple the price of an identical home.</p>
+<div class="kpis">
+<div class="kpi"><b>13.6%</b><span>average miss of our model (target 15%)</span></div>
+<div class="kpi"><b>−1.7%</b><span>per extra bedroom, same size and ZIP</span></div>
+<div class="kpi"><b>3.8×</b><span>price gap for the same home across ZIPs</span></div>
+<div class="kpi"><b>+11%</b><span>same-home price rise in one year</span></div>
+</div></div></header>
+
+<section class="band"><div class="wrap main">
+<div>
+<h2 id="mapTitle">What the same home costs in each ZIP</h2>
+<div class="seg" id="seg" role="group" aria-label="Map metric"></div>
+<div class="mapbox"><svg id="map" role="img" aria-label="Map of King County ZIP codes"></svg></div>
+<div class="legend"><span id="lmin"></span><div class="ramp" id="ramp"></div><span id="lmax"></span></div>
+<p class="note" id="mapNote"></p>
+</div>
+<aside class="zp" id="zp" aria-live="polite">
+<p class="state" id="zState">Selected ZIP · point at the map to compare, click to select</p>
+<div class="zid" id="zId"></div>
+<div class="mv" id="zVal"></div>
+<div class="rank"><span id="zRank"></span><span class="q r"><button type="button" aria-label="What is this?" aria-describedby="hStrip">?</button><span class="pop" role="tooltip" id="hStrip">The bars below are all 70 ZIPs, sorted from highest to lowest on the map view you picked. The orange bar is this ZIP.</span></span></div>
+<div class="strip" id="zStrip" aria-hidden="true"></div>
+<dl class="kv" id="zKv"></dl>
+<div class="chip" id="zChip"></div>
+</aside>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Price estimator</h2>
+<p class="note">Our deployed model: OLS + ZIP with a sale-month effect, priced at the May 2015 market plus one month of momentum, with an 80% range for each ZIP. It follows the ZIP you select on the map.</p>
+<div class="estgrid">
+<form id="f" novalidate>
+<label for="zip">ZIP code<select id="zip"></select></label>
+<label for="bedrooms">Bedrooms<input id="bedrooms" type="number" min="1" max="11" step="1" value="3"></label>
+<label for="bathrooms">Bathrooms<input id="bathrooms" type="number" min="0.5" max="8" step="0.5" value="2.5"></label>
+<label for="sqft_living">Living area (sq ft)<input id="sqft_living" type="number" min="300" max="14000" step="10" value="2000"></label>
+<label for="sqft_lot">Lot (sq ft)<input id="sqft_lot" type="number" min="500" max="1700000" step="100" value="7500"></label>
+<label for="grade">Build grade (1-13)<input id="grade" type="number" min="1" max="13" step="1" value="7"></label>
+<label for="condition">Condition (1-5)<input id="condition" type="number" min="1" max="5" step="1" value="3"></label>
+<label for="floors">Floors<input id="floors" type="number" min="1" max="3.5" step="0.5" value="1"></label>
+<label for="yr_built">Year built<input id="yr_built" type="number" min="1900" max="2015" step="1" value="1975"></label>
+<label for="view">View (0-4)<input id="view" type="number" min="0" max="4" step="1" value="0"></label>
+<div class="checks"><label><input type="checkbox" id="waterfront">Waterfront</label><label><input type="checkbox" id="basement">Has basement</label><label><input type="checkbox" id="renovated">Renovated</label></div>
+<div class="err" id="err" role="alert"></div>
+<button class="reset" id="reset" type="button">Reset to example home</button>
+</form>
+<div class="est estres" id="est" style="background:var(--bg)">
+<div class="result"><div class="big" id="estOut">$0</div><div id="estZip" class="note"></div></div>
+<div class="rangebar" aria-hidden="true"><div class="track"></div><div class="fill" id="rFill"></div><div class="dot" id="rDot"></div></div>
+<div class="rl"><span id="rLo"></span><span>80% range for this ZIP<span class="q r"><button type="button" aria-label="What is this?" aria-describedby="hRange">?</button><span class="pop" role="tooltip" id="hRange">In tests, 8 out of 10 homes in this ZIP sold for a price inside this range. A wider range means the model is less certain here.</span></span></span><span id="rHi"></span></div>
+<div class="chip" id="chip"></div>
+<div class="beds"><h3>Same home, different bedroom count</h3><div id="beds"></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Our model cuts the baseline's error by two-thirds</h2>
+<p class="note">Average miss (MAPE) on 4,284 held-out homes, with 95% bootstrap intervals. Dashed line: our 15% target.</p>
+<div id="models"></div>
+</div>
+<div>
+<h2>Boosting is better, but only by 1.8 points</h2>
+<p>Paired t-test on each test home's error: OLS + ZIP minus gradient boosting.</p>
+<div class="stat">
+<div><b>+1.78 pts</b><span>mean difference, 95% CI 1.52 to 2.05</span></div>
+<div><b>p &lt; 0.001</b><span>t = 13.4 (p ≈ 3×10⁻⁴⁰); Wilcoxon agrees</span></div>
+<div><b>58%</b><span>of homes where boosting is closer</span></div>
+</div>
+<p>We keep OLS + ZIP: it meets the target and its coefficients answer the bedroom question. Ridge matches OLS (p = 0.86), so there is no overfitting to fix.</p>
+<p>One county-wide 80% range covers only 51% of sales in 98118 and 94% in 98029. Per-ZIP ranges, used in the estimator above, bring 68 of 70 ZIPs to 75-80% (lowest 71% in 98148, only 56 sales).</p>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+<div>
+<h2>Prices rose 11% for the same home</h2>
+<p class="note">Change vs May 2014, holding features and ZIP fixed (band: 95% CI). The raw median hides the rise because the mix of homes sold changes.</p>
+<div class="fig" id="idx"><svg></svg></div>
+<div class="key"><span><i style="border-color:var(--blue)"></i>same home</span><span><i style="border-color:var(--orange);border-top-style:dashed"></i>raw monthly median</span></div>
+</div>
+<div>
+<h2>Tracking the latest month fixes the drift</h2>
+<p class="note">Median signed error on Feb-May 2015 sales, models trained only on earlier sales. Below zero = under-priced.</p>
+<div class="fig" id="drift"><svg></svg></div>
+<div class="key" id="driftKey"></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+<div>
+<p><b>A DATA 202 team project</b> at San Jose State University: "Do More Bedrooms Mean a Higher Price?"</p>
+<p>Team: Saida · Nino · Ellie · Aimaan · Drumil</p>
+</div>
+<div>
+<p>Data: "House Sales in King County, USA", Kaggle (public domain), cleaned to 21,419 sales. ZIP boundaries: 2010 Census ZCTAs. Error, bias and range figures come from 5-fold out-of-fold predictions. Estimates are for learning, not an appraisal.</p>
+</div>
+</div></footer>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
